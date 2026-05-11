@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --primary: #4f46e5;
+    --primary-foreground: #ffffff;
+    --accent: #8b5cf6;
+    --accent-foreground: #ffffff;
+    --success: #22c55e;
+    --success-foreground: #ffffff;
+    --danger: #ef4444;
+    --danger-foreground: #ffffff;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --border: #e2e8f0;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 25px -5px rgba(226, 232, 240, 0.5), 0 8px 10px -6px rgba(226, 232, 240, 0.5);
+    border-radius: 1rem;
+  }
+  
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    box-shadow: 0 10px 15px -3px rgba(226, 232, 240, 0.4), 0 4px 6px -4px rgba(226, 232, 240, 0.4);
+    border-radius: 0.75rem;
+  }
+}
+
+/* React Flow Graph Custom Edge Animations */
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+}
+
+/* Allocation Edge - Smooth flow */
+.allocation-edge path.react-flow__edge-path {
+  animation: flowAnimation 2s linear infinite;
+}
+
+/* Request Edge - Dashed moving */
+.request-edge path.react-flow__edge-path {
+  stroke-dasharray: 5, 5;
+  animation: dashAnimation 1.5s linear infinite reverse;
+}
+.request-edge:hover path.react-flow__edge-path {
+  filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.6));
+}
+
+/* Deadlock Edge - Pulse & Flash */
+.deadlock-edge path.react-flow__edge-path {
+  stroke-dasharray: 8, 4;
+  animation: dashAnimation 1s linear infinite reverse, deadlockPulse 1.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.8));
+}
+
+@keyframes flowAnimation {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dashAnimation {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes deadlockPulse {
+  0% { stroke-width: 2; opacity: 0.8; }
+  100% { stroke-width: 4; opacity: 1; stroke: #dc2626; }
+}
